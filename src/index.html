@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Timeline Project</title>
+    <link rel="stylesheet" href="https://bootstrapcdn.com">
+</head>
+<body>
+    <div id="timeline-container" style="max-width: 600px; margin: 20px auto; padding: 10px;">
+        <!-- Лента постов -->
+        <div id="timeline" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px;"></div>
+
+        <!-- Форма отправки текстового сообщения -->
+        <form id="message-form">
+            <div class="form-control">
+                <input type="text" id="message-input" class="input" placeholder="Введите текст и нажмите Enter..." style="width: 100%;" required>
+            </div>
+        </form>
+    </div>
+
+    <!-- Модальное окно запроса координат (встроены базовые стили центрирования) -->
+    <div id="geo-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;" class="hidden">
+        <div style="background: white; padding: 20px; border-radius: .25rem; width: 400px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);">
+            <h3>Что-то пошло не так</h3>
+            <p>К сожалению, нам не удалось определить ваше местоположение. Пожалуйста, укажите ваши координаты вручную (Широта и Долгота через запятую).</p>
+            
+            <!-- Контейнер для ввода и вывода ошибки -->
+            <div class="form-control" style="margin-top: 20px; margin-bottom: 45px;">
+                <label for="modal-geo-input" style="display: block; margin-bottom: 5px;">Координаты:</label>
+                <input type="text" id="modal-geo-input" class="input" placeholder="Например: 51.50851, -0.12572" style="width: 100%;">
+                <!-- Блок для ошибки позиционируется абсолютно благодаря .form-control -->
+                <div id="modal-error-msg" class="form-error hidden"></div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" id="modal-cancel-btn" class="btn">Отмена</button>
+                <button type="button" id="modal-submit-btn" class="btn" style="background-color: #007bff; color: white; border-color: #007bff;">ОК</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

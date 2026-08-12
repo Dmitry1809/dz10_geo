@@ -1,0 +1,54 @@
+p {
+    color: black;
+}
+
+form {
+    margin-top: 200px;
+}
+
+/* Убираем стандартный псевдокласс :invalid и заменяем его на явный класс ошибки */
+.input.invalid {
+    border: 1px solid #dc3545;     /* Красная рамка */
+    background-color: #fdf2f2;    /* Легкий красный фон для привлечения внимания */
+}
+
+.input {
+    display: inline-block;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+}
+
+.btn {
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: .25rem;
+    border: 1px solid #ced4da;
+}
+
+.form-control {
+    position: relative;
+    margin-bottom: 5px;
+}
+
+.form-error {
+    position: absolute;
+    padding: 5px 10px;
+    width: 200px;
+    background: #fff;
+    box-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.1);
+    z-index: 999;
+}
+
+/* Добавленный класс */
+.hidden {
+    display: none !important;
+}
